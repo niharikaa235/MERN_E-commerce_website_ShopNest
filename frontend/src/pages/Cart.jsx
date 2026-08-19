@@ -1,13 +1,22 @@
-import React from 'react';
+import React, { useContext, useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { Link, useNavigate } from 'react-router-dom';
 import { removeFromCart, addToCart } from '../redux/cartSlice';
+import { AuthContext } from '../context/AuthContext';
 import '../styles/cart.css';
 
 const Cart = () => {
+  const { user } = useContext(AuthContext);
   const cartItems = useSelector((state) => state.cart.cartItems);
   const dispatch = useDispatch();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!user) {
+      alert('Please log in to access your Shopping Cart.');
+      navigate('/login');
+    }
+  }, [user, navigate]);
 
   const handleRemove = (id) => {
     dispatch(removeFromCart(id));
@@ -31,7 +40,15 @@ const Cart = () => {
           <div className="cart-items">
             {cartItems.map((item) => (
               <div key={item.productId} className="cart-item">
-                <img src={item.imageUrl} alt={item.name} className="cart-item-image" />
+                <img 
+                  src={item.imageUrl} 
+                  alt={item.name} 
+                  className="cart-item-image" 
+                  onError={(e) => {
+                    e.target.onerror = null;
+                    e.target.src = 'https://images.unsplash.com/photo-1560343090-f0409e92791a?auto=format&fit=crop&q=80&w=800';
+                  }}
+                />
                 <div className="cart-item-details">
                   <h4>{item.name}</h4>
                   <p>₹{item.price}</p>

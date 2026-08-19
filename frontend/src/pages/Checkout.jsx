@@ -18,6 +18,12 @@ const Checkout = () => {
 
   const handlePayment = async () => {
     try {
+      const formattedItems = cartItems.map(item => ({
+        productId: item.productId || item._id,
+        qty: item.qty || 1,
+        price: item.price
+      }));
+
       const orderRes = await fetch('/api/payment/order', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -56,7 +62,7 @@ const Checkout = () => {
                 Authorization: `Bearer ${user.token}`
               },
               body: JSON.stringify({
-                items: cartItems,
+                items: formattedItems,
                 totalAmount: totalPrice,
                 address,
                 paymentId: response.razorpay_payment_id
@@ -67,7 +73,8 @@ const Checkout = () => {
               dispatch(clearCart());
               navigate('/ordersuccess');
             } else {
-              alert('Order saving failed');
+              const errData = await saveOrderRes.json();
+              alert('Order saving failed: ' + (errData.message || 'Server error'));
             }
           } else {
             alert('Payment verification failed');
@@ -87,26 +94,53 @@ const Checkout = () => {
       rzp1.open();
     } catch (error) {
       console.error(error);
+      alert('Error starting payment: ' + error.message);
     }
   };
 
   const bypassPayment = async () => {
-    const saveOrderRes = await fetch('/api/orders', {
-      method: 'POST',
-      headers: { 
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${user.token}`
-      },
-      body: JSON.stringify({
-        items: cartItems,
-        totalAmount: totalPrice,
-        address,
-        paymentId: 'bypass_txn_' + Date.now()
-      })
-    });
-    if (saveOrderRes.ok) {
-      dispatch(clearCart());
-      navigate('/ordersuccess');
+    try {
+      if (!user || !user.token) {
+        alert("Please login first to complete order.");
+        navigate('/login');
+        return;
+      }
+
+      const formattedItems = cartItems.map(item => ({
+        productId: item.productId || item._id,
+        qty: item.qty || 1,
+        price: item.price
+      }));
+
+      const saveOrderRes = await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${user.token}`
+        },
+        body: JSON.stringify({
+          items: formattedItems,
+          totalAmount: totalPrice,
+          address,
+          paymentId: 'bypass_txn_' + Date.now()
+        })
+      });
+
+      if (saveOrderRes.ok) {
+        dispatch(clearCart());
+        navigate('/ordersuccess');
+      } else {
+        const errData = await saveOrderRes.json();
+        if (saveOrderRes.status === 401) {
+          alert('Your login session has expired. Please log in again.');
+          navigate('/login');
+        } else {
+          alert('Order placement failed: ' + (errData.message || 'Server error'));
+        }
+      }
+    } catch (err) {
+      console.error('Bypass payment error:', err);
+      alert('Error placing order: ' + err.message);
     }
   };
 
