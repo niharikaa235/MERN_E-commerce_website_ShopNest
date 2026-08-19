@@ -1,76 +1,84 @@
 <div align="center">
   <img src="https://cdn-icons-png.flaticon.com/512/3514/3514491.png" alt="ShopNest Logo" width="80" />
-  <h1>ShopNest - Full-Stack MERN E-Commerce App</h1>
-  <p>A professionally engineered, full-stack E-commerce platform built strictly using modern standard React (CRA) on the frontend and Express/MongoDB on the backend.</p>
+  <h1>ShopNest - Full-Stack MERN E-Commerce Platform</h1>
+  <p>A professionally engineered, full-stack E-commerce platform built with React, Redux Toolkit, Node.js, Express, MongoDB, and Nodemailer.</p>
 </div>
 
 ---
 
-## 🛠 Tech Stack Details
+## 🌟 Key Features
 
-- **Frontend:** Pure React.js (`react-scripts`), Redux Toolkit (for Cart state management), AuthContext API (for JWT user sessions).
-- **Backend:** Node.js, Express.js architecture mapped with middleware-based routing.
-- **Database:** MongoDB (via Mongoose schemas).
-- **Features:** Unified Admin Dashboard, Direct Cloudinary Content Maps, Personal User Profiles matching mapped Order Histories.
-- **Payments:** Razorpay fully implemented (utilize your test metrics or placeholder).
-- **Cloud Storage:** Cloudinary integration for Product image uploading securely via Multer.
+- 🛍️ **7 Curated Categories (70 Products Total)**: Electronics, Furniture, Clothing, Home & Kitchen, Fitness & Outdoors, Kids, and Accessories.
+- 🖼️ **Photorealistic Product Photography**: High-resolution studio product photos for all items in the catalog.
+- 📧 **Real-Time Email OTP Verification**: Automated 6-digit OTP email authentication via Nodemailer (Gmail SMTP).
+- 🛒 **Full Shopping Workflow**: Interactive Cart management with Redux Toolkit, Wishlist, Checkout, and Order tracking.
+- 🔐 **JWT Authentication & Authorization**: Secure user registration, password reset, and role-based access control.
+- ⚙️ **Unified Admin Dashboard**: Manage inventory, order statuses, and system settings.
+- 💳 **Razorpay & Payment Gateways**: Integrated payment checkout workflow.
+- ☁️ **Cloud Storage**: Cloudinary integration for secure image uploads via Multer.
+- 👤 **Custom About Me Page**: Personalized profile showcase.
+
+---
+
+## 🛠️ Tech Stack
+
+- **Frontend**: React.js (`react-scripts`), Redux Toolkit, React Router DOM, Vanilla CSS tokens.
+- **Backend**: Node.js, Express.js architecture, Middleware authentication (`authMiddleware.js`).
+- **Database**: MongoDB (via Mongoose ODM).
+- **Email Service**: Nodemailer (Gmail SMTP).
+- **Media Hosting**: Cloudinary & static asset delivery.
 
 ---
 
 ## 🚀 Quick Start / Local Development Guide
 
-The workspace is configured beautifully using a monorepo-friendly setup with `concurrently`, enabling you to start everything from the very root folder.
+### 1️⃣ Environment Setup
+Copy `.env.example` to `.env` in the `backend/` directory:
 
-### 1️⃣ Dependencies & Environments
-Make sure you have MongoDB running locally, or map it to a remote database string.
-
-Inside the `backend/` folder, ensure your `.env` looks like this:
 ```env
 PORT=5000
 NODE_ENV=development
 MONGO_URI=mongodb://127.0.0.1:27017/shopnest
-JWT_SECRET=super_secret_key
-RAZORPAY_KEY_ID=your_key_id
-RAZORPAY_KEY_SECRET=your_key_secret
+JWT_SECRET=your_jwt_secret
+GMAIL_USER=your_email@gmail.com
+GMAIL_PASS=your_app_password
+CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=your_api_key
+CLOUDINARY_API_SECRET=your_api_secret
 ```
 
-From the **root folder** `shopnest/`, trigger a full install across environments:
+### 2️⃣ Install Dependencies
+From the root workspace directory, install root, backend, and frontend dependencies:
 ```bash
-npm run build
+npm run install-all
 ```
 
-### 2️⃣ Populate the Database (Seeding)
-Test the platform rapidly featuring beautiful dummy products (Unsplash) and automatic `Admin` role provisioning:
+### 3️⃣ Seed Database (70 Products & Sample Orders)
+Populate MongoDB with 70 products across 7 categories:
 ```bash
 npm run seed
 ```
-> **Seed Admin Access:** Email: `admin@shopnest.com` | Password: `password123`
+> **Seed Admin Credentials:** Email: `admin@shopnest.com` | Password: `password123`
 
-### 3️⃣ Run Servers Start
-Run this single command at the root to bind the Backend (Port 5000) and Frontend (Port 3000) natively:
+### 4️⃣ Start Local Servers
+Run backend (Port 5000) and frontend (Port 3001) concurrently:
 ```bash
 npm run dev
 ```
 
 ---
 
-## ☁️ 1-Click Deployment (Render Free-Tier Optimized)
+## 📄 Postman API Documentation
 
-The server codebase features a seamless fallback mechanic leveraging Node `process.env.NODE_ENV === "production"`. When deployed to Render as a singular instance, the Express backend hosts and correctly resolves static routes to `/frontend/build` rendering the whole platform completely free on 1 Node server.
-
-1. Publish this repo onto **GitHub**.
-2. Go to [Render Dashboard](https://dashboard.render.com).
-3. Connect Repo -> Create a **Web Service**.
-4. Configure Build Command:
-   `npm run render-build` 
-   *(This cleanly installs API + UI node_modules then generates `react-scripts build`)*
-5. Configure Start Command:
-   `npm start`
-6. Open **Advanced > Environment Variables** and map your `.env` fields heavily defining `NODE_ENV = production`.
-7. Hit **Deploy**. The robust path resolving inside `/backend/server.js` hosts it fluidly!
+This repository includes a pre-configured API collection file: **`ShopNest_Postman_Collection.json`**.
+Import this file into Postman to test authentication, OTP verification, products API, and order endpoints.
 
 ---
 
-## 📄 Postman Documentations
-This repository includes a fully-scaffolded API testing toolkit: **`ShopNest_Postman_Collection.json`**. 
-Simply Import this file directly into the local Postman IDE. It features variables like `{{token}}` properly mapped to effortlessly check protected admin/user/order payloads. Happy coding!
+## 👤 Author
+
+Developed by **Niharika**
+- **LinkedIn**: [Niharika](https://www.linkedin.com/in/niharika-340a34292/)
+- **Instagram**: [@niharika_sh2305](https://www.instagram.com/niharika_sh2305/)
+- **YouTube**: [@Niharikasharma-p8f](https://www.youtube.com/@Niharikasharma-p8f)
+- **X (Twitter)**: [@Niharikaa_2305](https://x.com/Niharikaa_2305)
